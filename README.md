@@ -19,6 +19,17 @@ The network made **71 mistakes**. On the [evaluation screen](https://phonghoccod
 
 [![Eleven eights were predicted as ones. The first is test image 124.](screenshots/matrix.png)](https://phonghoccode2711.github.io/inkscope-digits/#evaluation)
 
+### Read one digit in the confusion matrix
+
+Open the [evaluation screen](https://phonghoccode2711.github.io/inkscope-digits/#evaluation) and focus on **8**. The diagonal count is 155. The two questions below use different totals from the [exported matrix](docs/metrics.json).
+
+| Question | Calculation | Result |
+| --- | --- | ---: |
+| Of all actual eights, how many did the network find? | Recall = 155 / 174 in row 8 | 89.08% |
+| Of all predictions of eight, how many were correct? | Precision = 155 / 162 in column 8 | 95.68% |
+
+The 19 missed eights were classified as 1 (11 images), 9 (7) or 5 (1). Select those three cells in row 8 to compare the handwriting. The seven false positives are in column 8 outside the diagonal.
+
 ### Implementation
 
 - **Training.** A NumPy implementation of a 64 → 96 → 10 network with ReLU, softmax cross-entropy and Adam. Mini-batches receive slight pixel noise and contrast variation. Weights are rounded to six decimals before evaluation and export.
