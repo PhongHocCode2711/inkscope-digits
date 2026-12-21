@@ -1,0 +1,7 @@
+{
+  "name": "inkscope-digits",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test", "check:ui": "node tools/check-ui.mjs" },
+  "engines": { "node": ">=22" }
+}

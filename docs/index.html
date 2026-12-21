@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InkScope · Handwritten digit lab</title>
+  <meta name="description" content="Draw a digit, inspect its 8 × 8 input and explore every error a NumPy neural network made on UCI handwritten digits.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Navigation">
+      <a class="brand" href="./"><img src="mark.svg" alt="" width="36" height="36">InkScope</a>
+      <div><a href="#evaluation">Test results</a>
+        <a class="code" href="https://github.com/PhongHocCode2711/inkscope-digits">Source <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <h1>What did you write<span>?</span></h1>
+    <p class="sub">Draw a digit from 0 to 9 to see how a neural network reads your handwriting.</p>
+    <p id="failure" role="alert" hidden></p>
+    <noscript>Enable JavaScript to run the classifier in this tab.</noscript>
+    <div class="workbench">
+      <section class="drawing" aria-label="Draw a digit">
+        <div class="top">
+          <h2>Drawing pad</h2>
+          <div class="actions">
+            <button id="undo" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 6M3 10h11a6 6 0 0 1 6 6v3"/></svg>Undo</button>
+            <button id="clear" type="button" disabled>Clear</button>
+          </div>
+        </div>
+        <div class="pad">
+          <div class="corners"></div>
+          <canvas width="500" height="500" id="pad" aria-label="Digit drawing area. Use a pointer, or use the sample buttons below." aria-describedby="hint"></canvas>
+          <p id="hint">Draw here to replace the example</p>
+        </div>
+        <div class="examples" id="examples"><span>Try a sample</span></div>
+      </section>
+      <section class="readout" aria-labelledby="prediction">
+        <div class="top"><h2 id="prediction">Prediction</h2><span class="local">On this device</span></div>
+        <div class="result">
+          <div><strong id="best" aria-live="polite" aria-atomic="true">–</strong><p id="verdict">Loading model…</p></div>
+          <div class="matrix-box">
+            <canvas id="grid" width="256" height="256" aria-label="Normalized 8 by 8 input grid"></canvas>
+            <p>8 × 8 input</p>
+          </div>
+        </div>
+        <div class="scores">
+          <h3>Top predictions</h3>
+          <div id="bars"></div>
+          <p>Scores show the model’s preference. Even a high score can be wrong.</p>
+        </div>
+      </section>
+    </div>
+    <section id="evaluation" aria-labelledby="evaluation-title">
+      <p class="kicker">UCI handwritten digits</p>
+      <h2 id="evaluation-title">Where did it go wrong?</h2>
+      <p class="sub" id="explanation">Evaluating the model on held-out images…</p>
+      <div id="stats" hidden>
+        <div><strong id="accuracy"></strong><span>Test accuracy</span></div>
+        <div><strong id="baseline"></strong><span>Nearest centroid</span></div>
+        <div><strong id="f1"></strong><span>Macro F1</span></div>
+        <div><strong id="error-count"></strong><span>Misclassified</span></div>
+      </div>
+      <div class="inspection" id="explorer" hidden>
+        <div>
+          <h3>Confusion matrix</h3>
+          <p>Select a count to inspect those images. Rows are true labels and columns are predictions.</p>
+          <div id="matrix"></div>
+        </div>
+        <div class="case">
+          <div class="top"><h3 id="case-title">All mistakes</h3><button type="button" id="reset-filter">All mistakes</button></div>
+          <div class="inspect">
+            <canvas id="sample" width="256" height="256" aria-label="Digit from the UCI test set"></canvas>
+            <div id="actual" aria-live="polite" aria-atomic="true"></div>
+          </div>
+          <div class="pager">
+            <button id="previous" type="button" aria-label="Previous example">←</button>
+            <span id="cursor"></span>
+            <button id="next" type="button" aria-label="Next example">→</button>
+          </div>
+        </div>
+      </div>
+      <details>
+        <summary>How the model works</summary>
+        <p>Each drawing is cropped, centered and reduced to 64 pixel intensities. A network with 96 hidden units applies ReLU and softmax to rank ten digits. Python and NumPy train the weights. JavaScript evaluates them in your browser without sending your writing anywhere.</p>
+        <p>The training set contains 3,823 images from 30 people. The 1,797 test images come from 13 other people. Test accuracy describes those images only. Freehand drawings can differ in shape, scale and stroke width.</p>
+        <p>The baseline picks the digit whose average training image is closest to the input. Macro F1 averages the F1 scores of the ten digits equally.</p>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap">Data from E. Alpaydin &amp; C. Kaynak (1998), <a href="https://doi.org/10.24432/C50P49">UCI Optical Recognition of Handwritten Digits</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Test images re-encoded for this demo.</footer>
+</body>
+</html>
